@@ -1,0 +1,46 @@
+:root {
+  --bg: #f4f6f9;
+  --card: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --accent: #2563eb;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  justify-content: center;
+  padding: 48px 16px;
+}
+
+.app {
+  width: 100%;
+  max-width: 520px;
+  background: var(--card);
+  padding: 28px;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+header { margin-bottom: 20px; }
+header h1 { font-size: 1.8rem; color: var(--accent); }
+.subtitle { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+
+.input-row { display: flex; gap: 8px; margin-bottom: 18px; }
+.input-row input {
+  flex: 1; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px;
+}
+.input-row button {
+  padding: 10px 18px; border: none; border-radius: 8px;
+  background: var(--accent); color: #fff; font-weight: 600; cursor: pointer;
+}
+
+#taskList { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+#taskList li {
+  padding: 10px 12px; background: var(--bg); border-radius: 8px; cursor: pointer;
+}
+#taskList li.done { text-decoration: line-through; opacity: 0.6; }
