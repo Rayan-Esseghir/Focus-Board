@@ -44,3 +44,10 @@ header h1 { font-size: 1.8rem; color: var(--accent); }
   padding: 10px 12px; background: var(--bg); border-radius: 8px; cursor: pointer;
 }
 #taskList li.done { text-decoration: line-through; opacity: 0.6; }
+body.dark {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --accent: #60a5fa;
+}
