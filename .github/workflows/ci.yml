@@ -1,0 +1,30 @@
+name: FocusBoard CI Check
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository code
+        uses: actions/checkout@v4
+
+      - name: Verify required project files exist
+        run: |
+          test -f index.html
+          test -f style.css
+          test -f app.js
+          test -f README.md
+          echo "All core FocusBoard files exist!"
+
+      - name: Ensure no .env secrets were committed
+        run: |
+          if [ -f .env ]; then
+            echo "ERROR: .env file must not be tracked!"
+            exit 1
+          fi
+          echo "Security check passed: no .env file found."
