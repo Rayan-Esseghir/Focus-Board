@@ -4,6 +4,7 @@ const taskList = document.getElementById("taskList");
 
 function addTask() {
   const text = taskInput.value.trim();
+  if (!text) return;
   const li = document.createElement("li");
   li.textContent = text;
   li.addEventListener("click", () => li.classList.toggle("done"));
