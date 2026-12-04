@@ -19,3 +19,8 @@ const themeBtn = document.getElementById("themeBtn");
 themeBtn.addEventListener("click", () => {
   document.body.classList.toggle("dark");
 });
+const clearBtn = document.getElementById("clearBtn");
+// remove all
+clearBtn.addEventListener("click", () => {
+  document.querySelectorAll("#taskList li.done").forEach((item) => item.remove());
+});
