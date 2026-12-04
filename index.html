@@ -3,30 +3,51 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FocusBoard — Dev Task Manager</title>
+  <meta name="description" content="FocusBoard: a small task board that remembers your tasks in your browser." />
+  <title>FocusBoard — Daily Dev Tasks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div class="app">
-    <header>
-      <h1>FocusBoard Pro - Daily Tasks</h1>
-      <p class="subtitle">Simple task board built while mastering Git & GitHub</p>
-            <button id="themeBtn" style="margin-top: 10px; padding: 6px 12px; border-radius: 6px; border: 1px solid #cbd5e1; cursor: pointer;">
-        Toggle Dark Mode
-            </button>
+    <header class="top">
+      <div>
+        <h1>FocusBoard</h1>
+        <p class="subtitle">What are you shipping today?</p>
+      </div>
+      <button id="themeBtn" class="ghost" type="button" aria-pressed="false">Dark mode</button>
     </header>
 
     <main>
-            <footer style="margin-top: 20px; font-size: 0.8rem; color: #64748b; text-align: center;">
-      Built with Git & GitHub • FocusBoard
-            </footer>
-      <div class="input-row">
-        <input id="taskInput" type="text" placeholder="What are you coding today?" />
-        <button id="addBtn">Add</button>
+      <!-- [COUNTER] live remaining-tasks summary -->
+      <section class="summary" aria-label="Progress">
+        <p id="counter" class="counter" aria-live="polite">No tasks yet</p>
+        <div class="bar" role="progressbar" aria-label="Completed tasks" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <span id="barFill"></span>
+        </div>
+      </section>
+
+      <form id="taskForm" class="input-row" autocomplete="off">
+        <label for="taskInput" class="sr-only">New task</label>
+        <input id="taskInput" type="text" maxlength="120" placeholder="Fix the login bug…" />
+        <button id="addBtn" type="submit">Add task</button>
+      </form>
+
+      <div class="filters" role="group" aria-label="Filter tasks">
+        <button type="button" class="chip is-active" data-filter="all">All</button>
+        <button type="button" class="chip" data-filter="active">Active</button>
+        <button type="button" class="chip" data-filter="done">Done</button>
       </div>
+
       <ul id="taskList"></ul>
-      <button id="clearBtn" style="margin-top: 14px; padding: 8px 12px; border: none; border-radius: 6px; background: #ef4444; color: #fff; cursor: pointer;">Clear Completed</button>
+      <p id="empty" class="empty" hidden>Nothing here. Add a task above to get started.</p>
+
+      <button id="clearBtn" class="danger" type="button">Clear completed</button>
     </main>
+
+    <footer>Built with Git &amp; GitHub · Tasks are saved in this browser</footer>
   </div>
   <script src="app.js"></script>
 </body>
